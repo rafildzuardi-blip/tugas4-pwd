@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tombol Scroll ke Atas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0 20px;
+    }
+
+    header {
+      background: #0077ff;
+      color: white;
+      padding: 30px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    /* Konten panjang agar bisa discroll */
+    .content {
+      height: 2500px;
+      background: linear-gradient(to bottom, #f0f0f0, #ccc);
+    }
+
+    /* Tombol scroll ke atas */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #0077ff;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 22px;
+      cursor: pointer;
+      opacity: 0.5;
+      display: none;
+      transition: opacity 0.3s, transform 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #scrollTopBtn:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>tugas Tombol Scroll ke Atas</header>
+
+  <div class="content">
+    <p>Scroll ke bawah untuk melihat tombol muncul...</p>
+  </div>
+
+  <button id="scrollTopBtn" title="Kembali ke atas">↑</button>
+
+  <script>
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    // Tampilkan tombol jika scroll > 500px
+    window.onscroll = function() {
+      if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+        scrollTopBtn.style.display = "block";
+      } else {
+        scrollTopBtn.style.display = "none";
+      }
+    };
+
+    // Scroll ke atas ketika tombol diklik
+    scrollTopBtn.addEventListener("click", function() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
+
+</body>
+</html>
